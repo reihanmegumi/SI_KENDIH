@@ -1,0 +1,22 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ===== TAILWIND KHUSUS TABEL ===== */
+@layer components {
+  .tw-table {
+    @apply tw-w-full tw-text-sm tw-bg-white tw-rounded-lg;
+  }
+
+  .tw-th {
+    @apply tw-px-4 tw-py-3 tw-text-left tw-font-semibold tw-text-slate-600;
+  }
+
+  .tw-td {
+    @apply tw-px-4 tw-py-3;
+  }
+
+  .tw-tr-hover {
+    @apply hover:tw-bg-slate-50;
+  }
+}

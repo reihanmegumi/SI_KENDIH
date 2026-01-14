@@ -1,6 +1,6 @@
 <ul class="navbar-nav bg-gradient-danger sidebar sidebar-dark accordion" id="accordionSidebar">
 
-    <a class="sidebar-brand d-flex align-items-center justify-content-center" href="#">
+    <a class="sidebar-brand d-flex align-items-center justify-content-center" href="{{ route('layout') }}">
         <div class="sidebar-brand-icon rotate-n-15">
             <i class="fas fa-laugh-wink"></i>
         </div>
@@ -10,7 +10,7 @@
     <hr class="sidebar-divider my-0">
 
     <li class="nav-item">
-        <a class="nav-link" href="{{ route('layout') }}">
+        <a class="nav-link" href="{{ route('dashboard.index') }}">
             <i class="fas fa-fw fa-tachometer-alt"></i>
             <span>Dashboard</span>
         </a>
@@ -18,39 +18,45 @@
 
     <hr class="sidebar-divider">
 
-    {{-- SPLIT DATA --}}
+    {{-- PERUBAHAN --}}
     <li class="nav-item">
-        <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#splitData">
+        <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#Perubahan"
+            aria-expanded="true" aria-controls="Perubahan">
             <i class="fas fa-fw fa-wrench"></i>
             <span>PERUBAHAN</span>
         </a>
-        <div id="splitData" class="collapse">
+        <div id="Perubahan" class="collapse">
             <div class="bg-white py-2 collapse-inner rounded">
-                <a class="collapse-item" href="#">ALLDPA</a>
-                <a class="collapse-item" href="#">DPA</a>
-                <a class="collapse-item" href="#">UBH</a>
+                <a class="collapse-item" href="{{ route('alldpa.index') }}">ALLDPA</a>
+                <a class="collapse-item" href="{{ route('dpa.index') }}">DPA</a>
+                <a class="collapse-item" href="{{ route('ubh.index') }}">UBH</a>
             </div>
         </div>
     </li>
     <li class="nav-item">
-        <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#splitData">
-            <i class="fas fa-fw fa-wrench"></i>
+        <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#xls"
+             aria-expanded="true" aria-controls="xls">
+            <i class="fas fa-fw fa-file-excel"></i>
             <span>XLS</span>
         </a>
-        <div id="splitData" class="collapse">
+        <div id="xls" class="collapse">
             <div class="bg-white py-2 collapse-inner rounded">
-                <a class="collapse-item" href="#"></a>
+                <a class="collapse-item" href="#">REKAP-TPS</a>
+                <a class="collapse-item" href="#">REKAP-DESA</a>
+                <a class="collapse-item" href="#">RIWAYAT</a>
             </div>
         </div>
     </li>
     <li class="nav-item">
         <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#splitData">
-            <i class="fas fa-fw fa-wrench"></i>
+            <i class="fas fa-fw fa-columns"></i>
             <span>SPLIT DATA</span>
         </a>
         <div id="splitData" class="collapse">
             <div class="bg-white py-2 collapse-inner rounded">
-                <a class="collapse-item" href="{{ route('alldpa.index') }}">GANDA NIK</a>
+                <a class="collapse-item" href="{{ route('gandanik.index') }}">GANDA NIK</a>
+                <a class="collapse-item" href="{{ route('gandankknm.index') }}">GANDA NKKNM</a>
+                <a class="collapse-item" href="{{ route('gandankktgl.index') }}">GANDA NKKTGL</a>
             </div>
         </div>
     </li>
