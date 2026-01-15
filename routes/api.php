@@ -7,6 +7,9 @@ use App\Http\Controllers\Api\UbhController;
 use App\Http\Controllers\Api\GandaNikController;
 use App\Http\Controllers\Api\GandaNkkNmController;
 use App\Http\Controllers\Api\GandaNkkTglController;
+use App\Http\Controllers\Api\DashboardController;
+
+Route::get('/dashboard-summary', [DashboardController::class, 'index']);
 
 Route::get('/alldpa', [AlldpaController::class, 'index'])
    ->name('api.alldpa.index');

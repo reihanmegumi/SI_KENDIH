@@ -5,8 +5,8 @@ use App\Http\Controllers\Api\UbhController;
 
 
 Route::get('/', function () {
-    return view('layout.app');
-})->name('layout');
+    return view('home.index');
+})->name('home.index');
 
 Route::get('/dashboard', function () {
     return view('dashboard.index');

@@ -76,6 +76,15 @@ class UbhController extends Controller
             ->editColumn('nama', fn ($row) =>
                 '<span class="editable" data-id="'.$row->dpid.'" data-field="nama">'.$row->nama.'</span>'
             )
+            ->editColumn('tempat_lahir', fn ($row) =>
+                '<span class="editable" data-id="'.$row->dpid.'" data-field="tempat_lahir">'.$row->tempat_lahir.'</span>'
+            )
+            ->editColumn('kelamin', fn ($row) =>
+                '<span class="editable" data-id="'.$row->dpid.'" data-field="kelamin">'.$row->kelamin.'</span>'
+            )
+            ->editColumn('status_kawin', fn ($row) =>
+                '<span class="editable" data-id="'.$row->dpid.'" data-field="status_kawin">'.$row->status_kawin.'</span>'
+            )
             ->editColumn('alamat', fn ($row) =>
                 '<span class="editable" data-id="'.$row->dpid.'" data-field="alamat">'.$row->alamat.'</span>'
             )
@@ -84,7 +93,7 @@ class UbhController extends Controller
             )
 
             // KOLOM HTML
-            ->rawColumns(['nkk','nik','nama','alamat','status'])
+            ->rawColumns(['nkk','nik','nama','tempat_lahir','kelamin','status_kawin','alamat','status'])
 
             ->make(true);
     }
@@ -103,7 +112,7 @@ class UbhController extends Controller
         $value = trim(strip_tags($request->value));
 
         // 🔐 WHITELIST KOLOM
-        $allowed = ['nik', 'nkk', 'nama', 'alamat', 'status'];
+        $allowed = ['nkk', 'nik', 'nama', 'tempat_lahir', 'kelamin', 'status_kawin',  'alamat','status'];
 
         if (!in_array($field, $allowed)) {
             return response()->json([
