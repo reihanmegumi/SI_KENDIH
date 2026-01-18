@@ -71,11 +71,13 @@ $(function () {
         pageLength: 100,
         scrollX: true,
         ordering: true,
+
         dom: `
           <"tw-flex tw-justify-between tw-mb-3"f>
           rt
           <"tw-flex tw-justify-end tw-mt-3"p>
         `,
+
         columns: [
             { data: 'kecamatan' },
             { data: 'kelurahan' },
@@ -100,15 +102,52 @@ $(function () {
             { data: 'status' },
             { data: 'rank' },
             { data: 'tahapan_id' },
-        ]
+        ],
+
+        // ✅ BG BIRU DI TD (CELL)
+       columnDefs: [
+    {
+        targets: 3, // NKK
+        createdCell: function (td, cellData, rowData) {
+            if (rowData.diff_nkk == 1) {
+                td.classList.add('cell-diff');
+            }
+        }
+    },
+    {
+        targets: 4, // NIK
+        createdCell: function (td, cellData, rowData) {
+            if (rowData.diff_nik == 1) {
+                td.classList.add('cell-diff');
+            }
+        }
+    },
+    {
+        targets: 5, // NAMA
+        createdCell: function (td, cellData, rowData) {
+            if (rowData.diff_nama == 1) {
+                td.classList.add('cell-diff');
+            }
+        }
+    },
+    {
+        targets: 10, // ALAMAT
+        createdCell: function (td, cellData, rowData) {
+            if (rowData.diff_alamat == 1) {
+                td.classList.add('cell-diff');
+            }
+        }
+    }
+   
+]
+
     });
 
     // ===============================
-    // INLINE EDIT (ENTER / ESC)
+    // INLINE EDIT
     // ===============================
     $('#dpaTable').on('dblclick', '.editable', function () {
 
-        // Cegah edit ganda
         if ($(this).find('input').length) return;
 
         const span = $(this);
@@ -126,13 +165,11 @@ $(function () {
 
         input.on('keydown', function (e) {
 
-            // ❌ ESC → BATAL
             if (e.key === 'Escape') {
                 input.replaceWith(span.text(oldValue));
                 return;
             }
 
-            // ✅ ENTER → SIMPAN
             if (e.key === 'Enter') {
                 const newValue = input.val().trim();
 
@@ -160,11 +197,9 @@ $(function () {
             }
         });
 
-        // Klik di luar = batal (seperti Excel)
         input.on('blur', function () {
             input.replaceWith(span.text(oldValue));
         });
-
     });
 
 });

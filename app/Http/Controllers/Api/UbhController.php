@@ -22,81 +22,83 @@ class UbhController extends Controller
      * SERVER SIDE DATATABLES
      */
     public function datatable(Request $request)
-    {
-        $query = Ubh::select([
-                'kecamatan',
-                'kelurahan',
-                'dpid',
-                'nkk',
-                'nik',
-                'nama',
-                'tempat_lahir',
-                'tanggal_lahir',
-                'sts_kawin',
-                'kelamin',
-                'alamat',
-                'rt',
-                'rw',
-                'disabilitas',
-                'ektp',
-                'keterangan',
-                'sumber',
-                'tps_id',
-                'tps',
-                'updated_at',
-                'status',
-                'rank',
-                'tahapan_id',
-            ])
-            ->whereNotIn(DB::raw('UPPER(status)'), ['TMS', 'DELETE']);
+{
+    $query = DB::table('CRUD_ORACLE.UBH')
+        ->leftJoin('CRUD_ORACLE.DPA', 'UBH.DPID', '=', 'DPA.DPID')
+        ->select(
+            'UBH.*',
 
-        return DataTables::of($query)
+            // FLAG PERBEDAAN
+            DB::raw("
+                CASE WHEN TRIM(UBH.NIK) != TRIM(DPA.NIK) THEN 1 ELSE 0 END AS diff_nik
+            "),
+            DB::raw("
+                CASE WHEN TRIM(UBH.NKK) != TRIM(DPA.NKK) THEN 1 ELSE 0 END AS diff_nkk
+            "),
+            DB::raw("
+                CASE WHEN TRIM(UBH.NAMA) != TRIM(DPA.NAMA) THEN 1 ELSE 0 END AS diff_nama
+            "),
+            DB::raw("
+                CASE WHEN TRIM(UBH.ALAMAT) != TRIM(DPA.ALAMAT) THEN 1 ELSE 0 END AS diff_alamat
+            "),
+            DB::raw("
+                CASE WHEN TRIM(UBH.STATUS) != TRIM(DPA.STATUS) THEN 1 ELSE 0 END AS diff_status
+            "),
+            DB::raw("
+                CASE WHEN TRIM(UBH.KELAMIN) != TRIM(DPA.KELAMIN) THEN 1 ELSE 0 END AS diff_kelamin
+            "),
+            DB::raw("
+                CASE WHEN TRIM(UBH.TEMPAT_LAHIR) != TRIM(DPA.TEMPAT_LAHIR) THEN 1 ELSE 0 END AS diff_tempat_lahir
+            ")
+        );
 
-            // ID baris (penting untuk update / highlight)
-            ->setRowId(fn ($row) => 'row_'.$row->dpid)
+    return DataTables::of($query)
 
-            // WARNA BARIS
-            ->setRowClass(function ($row) {
-                $status = strtoupper(trim($row->status ?? ''));
+        // ID BARIS
+        ->setRowId(fn ($row) => 'row_'.$row->dpid)
 
-                if (in_array($status, ['TMS', 'DELETE'])) {
-                    return 'tw-bg-red-100';
-                }
+        // 🟨 WARNA BARIS
+        ->setRowClass(function ($row) {
+            $status = strtoupper(trim($row->status ?? ''));
 
-                return '';
-            })
+            if (in_array($status, ['TMS','DELETE'])) {
+                return 'row-tms';
+            }
 
-            // INLINE EDIT (EXCEL STYLE)
-            ->editColumn('nkk', fn ($row) =>
-                '<span class="editable" data-id="'.$row->dpid.'" data-field="nkk">'.$row->nkk.'</span>'
-            )
-            ->editColumn('nik', fn ($row) =>
-                '<span class="editable" data-id="'.$row->dpid.'" data-field="nik">'.$row->nik.'</span>'
-            )
-            ->editColumn('nama', fn ($row) =>
-                '<span class="editable" data-id="'.$row->dpid.'" data-field="nama">'.$row->nama.'</span>'
-            )
-            ->editColumn('tempat_lahir', fn ($row) =>
-                '<span class="editable" data-id="'.$row->dpid.'" data-field="tempat_lahir">'.$row->tempat_lahir.'</span>'
-            )
-            ->editColumn('kelamin', fn ($row) =>
-                '<span class="editable" data-id="'.$row->dpid.'" data-field="kelamin">'.$row->kelamin.'</span>'
-            )
-            ->editColumn('status_kawin', fn ($row) =>
-                '<span class="editable" data-id="'.$row->dpid.'" data-field="status_kawin">'.$row->status_kawin.'</span>'
-            )
-            ->editColumn('alamat', fn ($row) =>
-                '<span class="editable" data-id="'.$row->dpid.'" data-field="alamat">'.$row->alamat.'</span>'
-            )
-            ->editColumn('status', fn ($row) =>
-                '<span class="editable" data-id="'.$row->dpid.'" data-field="status">'.$row->status.'</span>'
-            )
+            if (
+                $row->diff_nik ||
+                $row->diff_nkk ||
+                $row->diff_nama ||
+                $row->diff_alamat ||
+                $row->diff_status 
+            ) {
+                return 'row-diff';
+            }
 
-            // KOLOM HTML
-            ->rawColumns(['nkk','nik','nama','tempat_lahir','kelamin','status_kawin','alamat','status'])
+            return '';
+        })
 
-            ->make(true);
-    }
+       // 🟦 CELL (TEXT SAJA)
+        ->editColumn('nik', function ($row) {
+            return "<span class='editable' data-id='$row->dpid' data-field='nik'>$row->nik</span>";
+        })
+        ->editColumn('nkk', function ($row) {
+            return "<span class='editable' data-id='$row->dpid' data-field='nkk'>$row->nkk</span>";
+        })
+        ->editColumn('nama', function ($row) {
+            return "<span class='editable' data-id='$row->dpid' data-field='nama'>$row->nama</span>";
+        })
+        ->editColumn('alamat', function ($row) {
+            return "<span class='editable' data-id='$row->dpid' data-field='alamat'>$row->alamat</span>";
+        })
+        ->editColumn('status', function ($row) {
+            return "<span class='editable' data-id='$row->dpid' data-field='status'>$row->status</span>";
+        })
+
+        ->rawColumns(['nik','nkk','nama','alamat','status'])
+
+        ->make(true);
+}
 
     /**
      * INLINE UPDATE
@@ -111,8 +113,11 @@ class UbhController extends Controller
         $field = strtolower(trim($request->field));
         $value = trim(strip_tags($request->value));
 
-        // 🔐 WHITELIST KOLOM
-        $allowed = ['nkk', 'nik', 'nama', 'tempat_lahir', 'kelamin', 'status_kawin',  'alamat','status'];
+        // WHITELIST FIELD
+        $allowed = [
+            'nkk','nik','nama','tempat_lahir',
+            'kelamin','sts_kawin','alamat','status'
+        ];
 
         if (!in_array($field, $allowed)) {
             return response()->json([
@@ -121,6 +126,7 @@ class UbhController extends Controller
             ], 403);
         }
 
+        // UPDATE DATA
         DB::table('CRUD_ORACLE.UBH')
             ->where('dpid', $id)
             ->update([$field => $value]);

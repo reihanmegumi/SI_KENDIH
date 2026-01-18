@@ -1,11 +1,17 @@
 <ul class="navbar-nav bg-gradient-danger sidebar sidebar-dark accordion" id="accordionSidebar">
 
-    <a class="sidebar-brand d-flex align-items-center justify-content-center" href="{{ route('home.index') }}">
-        <div class="sidebar-brand-icon rotate-n-15">
-            <i class="fas fa-laugh-wink"></i>
-        </div>
-        <div class="sidebar-brand-text mx-3">SIKENDIH</div>
-    </a>
+  <a class="sidebar-brand d-flex align-items-center justify-content-center" href="{{ route('home.index') }}">
+    <div class="sidebar-brand-icon">
+        <img 
+            src="{{ asset('assets/img/logo-kpu.png') }}" 
+            alt="Logo KPU"
+            style="width:38px;height:auto;"
+        >
+    </div>
+    <div class="sidebar-brand-text mx-3">
+        SIKENDIH
+    </div>
+</a>
 
     <hr class="sidebar-divider my-0">
 
@@ -33,7 +39,7 @@
             </div>
         </div>
     </li>
-    <li class="nav-item">
+    {{-- <li class="nav-item">
         <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#xls"
              aria-expanded="true" aria-controls="xls">
             <i class="fas fa-fw fa-file-excel"></i>
@@ -46,7 +52,7 @@
                 <a class="collapse-item" href="#">RIWAYAT</a>
             </div>
         </div>
-    </li>
+    </li> --}}
     <li class="nav-item">
         <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#splitData">
             <i class="fas fa-fw fa-columns"></i>
