@@ -11,6 +11,7 @@
     @php
         $cards = [
             ['id'=>'alldpa','title'=>'ALLDPA','icon'=>'fa-database','color'=>'primary'],
+            ['id'=>'alldpaa','title'=>'ALLDPA TMS','icon'=>'fa-database','color'=>'primary'],
             ['id'=>'dpa','title'=>'DPA','icon'=>'fa-users','color'=>'success'],
             ['id'=>'ubh','title'=>'UBH','icon'=>'fa-exchange-alt','color'=>'info'],
             ['id'=>'ganda_nik','title'=>'Ganda NIK','icon'=>'fa-id-card','color'=>'warning'],
@@ -20,27 +21,37 @@
     @endphp
 
     @foreach ($cards as $card)
-    <div class="col-xl-3 col-md-6 mb-4">
-        <div class="card border-left-{{ $card['color'] }} shadow h-100 py-2">
-            <div class="card-body">
-                <div class="row no-gutters align-items-center">
-                    <div class="col mr-2">
-                        <div class="text-xs font-weight-bold text-{{ $card['color'] }} text-uppercase mb-1">
-                            {{ $card['title'] }}
-                        </div>
-                        <div class="h5 mb-0 font-weight-bold text-gray-800"
-                             id="count-{{ $card['id'] }}">
-                            ...
-                        </div>
+<div class="col-xl-3 col-md-6 mb-4">
+    <div class="card border-left-{{ $card['color'] }} shadow h-100 py-2">
+        <div class="card-body">
+            <div class="row no-gutters align-items-center">
+                <div class="col mr-2">
+
+                    <div class="text-2xl font-weight-bold text-{{ $card['color'] }} text-uppercase mb-1">
+                        {{ $card['title'] }}
                     </div>
-                    <div class="col-auto">
-                        <i class="fas {{ $card['icon'] }} fa-2x text-gray-300"></i>
+
+                    <!-- L + P -->
+                    <div class="text-4xl text-gray-600 mb-1"><i class="fas fa-mars fa-2x tw-text-blue-500"></i> <span id="l-{{ $card['id'] }}">-</span>
+                        &nbsp; | &nbsp;
+                        <i class="fas fa-venus fa-2x tw-text-pink-500"></i> <span id="p-{{ $card['id'] }}">-</span>
                     </div>
+                    
+                    <hr class="tw-my-2 tw-border-slate-300">
+                    <!-- TOTAL -->
+                    <div class="h5 mb-0 font-weight-bold text-gray-800">
+                        <span id="total-{{ $card['id'] }}">...</span>   
+                    </div>
+
+                </div>
+                <div class="col-auto">
+                    <i class="fas {{ $card['icon'] }} fa-2x text-gray-300"></i>
                 </div>
             </div>
         </div>
     </div>
-    @endforeach
+</div>
+@endforeach
 
 </div>
 
@@ -51,16 +62,21 @@ document.addEventListener('DOMContentLoaded', function () {
     fetch('/api/dashboard-summary')
         .then(res => res.json())
         .then(data => {
-            document.getElementById('count-alldpa').innerText = data.alldpa;
-            document.getElementById('count-dpa').innerText = data.dpa;
-            document.getElementById('count-ubh').innerText = data.ubh;
-            document.getElementById('count-ganda_nik').innerText = data.ganda_nik;
-            document.getElementById('count-ganda_nkknm').innerText = data.ganda_nkknm;
-            document.getElementById('count-ganda_nkktgl').innerText = data.ganda_nkktgl;
+
+            Object.keys(data).forEach(key => {
+                document.getElementById('l-' + key).innerText =
+                    data[key].laki_laki.toLocaleString();
+
+                document.getElementById('p-' + key).innerText =
+                    data[key].perempuan.toLocaleString();
+
+                document.getElementById('total-' + key).innerText =
+                    data[key].total.toLocaleString();
+            });
+
         })
-        .catch(err => {
-            console.error(err);
-        });
+        .catch(err => console.error(err));
 });
 </script>
 @endpush
+

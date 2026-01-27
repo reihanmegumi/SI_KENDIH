@@ -29,3 +29,11 @@ tr.row-tms td {
 tr.row-tms td.cell-diff {
     background-color: #fee2e2 !important;
 }
+
+i.fas.fa-mars.fa-2x.tw-text-blue-500 {
+    color: #3B75C1;
+}
+
+i.fas.fa-venus.fa-2x.tw-text-pink-500 {
+    color:#FF37B9;
+}
