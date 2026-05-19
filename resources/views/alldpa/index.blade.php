@@ -3,22 +3,15 @@
 @section('content')
 <div class="tw-bg-white tw-shadow-md tw-rounded-xl tw-p-6">
 
-    {{-- Judul --}}
     <div class="tw-mb-6 tw-flex tw-items-center tw-justify-between">
         <h2 class="tw-text-2xl tw-font-semibold tw-text-slate-700">
             📋 Data ALLDPA
         </h2>
     </div>
 
-    {{-- Wrapper Table --}}
     <div class="tw-border tw-border-slate-200 tw-rounded-lg tw-overflow-hidden">
-
-        {{-- SCROLL WRAPPER --}}
         <div class="tw-relative tw-overflow-x-auto tw-overflow-y-auto tw-max-h-[70vh]">
-
             <table id="dpaTable" class="tw-min-w-max tw-text-sm tw-text-left tw-text-slate-700">
-
-                {{-- HEADER --}}
                 <thead class="tw-bg-slate-100 tw-uppercase tw-text-xs tw-text-slate-600 tw-sticky tw-top-0 tw-z-10">
                     <tr>
                         <th class="tw-px-4 tw-py-3 tw-border">KEC ID</th>
@@ -55,8 +48,6 @@
                         <th class="tw-px-4 tw-py-3 tw-border">KEL ASAL</th>
                     </tr>
                 </thead>
-
-                {{-- BODY --}}
                 <tbody id="dpaBody" class="tw-divide-y tw-divide-slate-200">
                     <tr>
                         <td colspan="32" class="tw-text-center tw-py-8 tw-text-slate-400 tw-italic">
@@ -64,7 +55,6 @@
                         </td>
                     </tr>
                 </tbody>
-
             </table>
         </div>
     </div>
@@ -75,11 +65,15 @@ document.addEventListener('DOMContentLoaded', function () {
 
     $('#dpaTable').DataTable({
         processing: true,
-        serverSide: true, // ✅ INI SERVER SIDE NYA
+        serverSide: true,
 
         ajax: {
             url: '/api/alldpa',
-            type: 'GET'
+            type: 'GET',
+            data: function (d) {
+                // Kirim search global ke semua kolom
+                d.search_value = d.search.value;
+            }
         },
 
         pageLength: 100,
@@ -87,10 +81,15 @@ document.addEventListener('DOMContentLoaded', function () {
         scrollX: true,
         ordering: true,
         autoWidth: false,
+        searching: true,
 
         dom: `
           <"tw-flex tw-flex-col md:tw-flex-row tw-gap-4 tw-justify-between tw-mb-4"
-            <"tw-flex tw-items-center"f>
+            <"tw-flex tw-items-center tw-gap-2"
+              <"tw-relative"
+                <"search-wrapper"f>
+              >
+            >
           >
           <"tw-overflow-x-auto"rt>
           <"tw-flex tw-justify-end tw-mt-4"p>
@@ -98,43 +97,44 @@ document.addEventListener('DOMContentLoaded', function () {
 
         language: {
             search: "",
-            searchPlaceholder: "Cari data...",
-            paginate: { previous: "‹", next: "›" }
+            searchPlaceholder: " Cari Data...",
+            paginate: { previous: "‹", next: "›" },
+            processing: '<div class="tw-text-slate-500 tw-py-2">Memuat...</div>'
         },
 
         columns: [
-            { data: 'kec_id' },
-            { data: 'kecamatan' },
-            { data: 'kel_id' },
-            { data: 'kelurahan' },
-            { data: 'dpid' },
-            { data: 'nkk' },
-            { data: 'nik' },
-            { data: 'nama' },
-            { data: 'tempat_lahir' },
-            { data: 'tanggal_lahir' },
-            { data: 'sts_kawin' },
-            { data: 'kelamin' },
-            { data: 'alamat' },
-            { data: 'rt' },
-            { data: 'rw' },
-            { data: 'disabilitas' },
-            { data: 'ektp' },
-            { data: 'keterangan' },
-            { data: 'sumber' },
-            { data: 'tps_id' },
-            { data: 'tps' },
-            { data: 'k1' },
-            { data: 'k2' },
-            { data: 'k3' },
-            { data: 'updated_at' },
-            { data: 'status' },
-            { data: 'rank' },
-            { data: 'tahapan_id' },
-            { data: 'prov_asal' },
-            { data: 'kab_asal' },
-            { data: 'kec_asal' },
-            { data: 'kel_asal' }
+            { data: 'kec_id',        searchable: true },
+            { data: 'kecamatan',     searchable: true },
+            { data: 'kel_id',        searchable: true },
+            { data: 'kelurahan',     searchable: true },
+            { data: 'dpid',          searchable: true },
+            { data: 'nkk',           searchable: true },
+            { data: 'nik',           searchable: true },
+            { data: 'nama',          searchable: true },
+            { data: 'tempat_lahir',  searchable: true },
+            { data: 'tanggal_lahir', searchable: true },
+            { data: 'sts_kawin',     searchable: true },
+            { data: 'kelamin',       searchable: true },
+            { data: 'alamat',        searchable: true },
+            { data: 'rt',            searchable: true },
+            { data: 'rw',            searchable: true },
+            { data: 'disabilitas',   searchable: true },
+            { data: 'ektp',          searchable: true },
+            { data: 'keterangan',    searchable: true },
+            { data: 'sumber',        searchable: true },
+            { data: 'tps_id',        searchable: true },
+            { data: 'tps',           searchable: true },
+            { data: 'k1',            searchable: true },
+            { data: 'k2',            searchable: true },
+            { data: 'k3',            searchable: true },
+            { data: 'updated_at',    searchable: true },
+            { data: 'status',        searchable: true },
+            { data: 'rank',          searchable: true },
+            { data: 'tahapan_id',    searchable: true },
+            { data: 'prov_asal',     searchable: true },
+            { data: 'kab_asal',      searchable: true },
+            { data: 'kec_asal',      searchable: true },
+            { data: 'kel_asal',      searchable: true },
         ]
     });
 

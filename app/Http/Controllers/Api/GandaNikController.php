@@ -5,45 +5,72 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Http\Request;
+use Yajra\DataTables\Facades\DataTables;
 
 class GandaNikController extends Controller
 {
-     public function index(Request $request)
-{
-    $draw   = intval($request->input('draw'));
-    $start  = intval($request->input('start', 0));
-    $length = intval($request->input('length', 100));
-    $search = $request->input('search.value');
+    // Field yang bisa diedit
+    private array $editableFields = [
+        'kecamatan', 'kelurahan', 'nkk', 'nik', 'nama',
+        'tempat_lahir', 'tanggal_lahir', 'sts_kawin', 'kelamin',
+        'alamat', 'rt', 'rw', 'disabilitas', 'ektp',
+        'keterangan', 'sumber', 'tps_id', 'tps',
+        'status', 'rank', 'prov_asal', 'kab_asal', 'kec_asal', 'kel_asal',
+    ];
 
-    // TOTAL DATA
-    $recordsTotal = DB::table('CRUD_ORACLE.V_GANDA_NIK')->count();
+    public function index(Request $request)
+    {
+        $query = DB::table('CRUD_ORACLE.V_GANDA_NIK');
 
-    // QUERY UTAMA
-    $query = DB::table('CRUD_ORACLE.V_GANDA_NIK')
-        ->orderBy('dpid'); // ⚠️ WAJIB UNTUK ORACLE
+        $dt = DataTables::of($query)
+            ->setRowId(fn($row) => 'row_' . $row->dpid);
 
-    // SEARCH
-    if ($search) {
-        $query->where(function ($q) use ($search) {
-            $q->where('nik', 'like', "%{$search}%")
-              ->orWhere('nkk', 'like', "%{$search}%")
-              ->orWhere('nama', 'like', "%{$search}%");
-        });
+        foreach ($this->editableFields as $field) {
+            $dt->editColumn($field, function ($row) use ($field) {
+                $value = e($row->$field ?? '');
+                return "<span class='editable' data-id='{$row->dpid}' data-field='{$field}'>{$value}</span>";
+            });
+        }
+
+        return $dt
+            ->rawColumns($this->editableFields)
+            ->make(true);
     }
 
-    $recordsFiltered = $query->count();
+    public function update(Request $request, $id)
+    {
+        $request->validate([
+            'field' => 'required|string',
+            'value' => 'nullable|string',
+        ]);
 
-    // PAGINATION
-    $data = $query
-        ->offset($start)
-        ->limit($length)
-        ->get();
+        $field = strtolower(trim($request->field));
+        $value = trim(strip_tags($request->value));
 
-    return response()->json([
-        'draw' => $draw,
-        'recordsTotal' => $recordsTotal,
-        'recordsFiltered' => $recordsFiltered,
-        'data' => $data,
-    ]);
-}
+        if (!in_array($field, $this->editableFields)) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Field tidak diizinkan',
+            ], 403);
+        }
+
+        DB::table('CRUD_ORACLE.V_GANDA_NIK')
+            ->where('dpid', $id)
+            ->update([
+                $field       => $value,
+                'updated_at' => now(),
+            ]);
+
+        if ($field !== 'status') {
+            DB::table('CRUD_ORACLE.V_GANDA_NIK')
+                ->where('dpid', $id)
+                ->whereIn(DB::raw('LOWER(status)'), ['aktif', 'baru'])
+                ->update([
+                    'status'     => 'ubah',
+                    'keterangan' => 'U',
+                ]);
+        }
+
+        return response()->json(['success' => true]);
+    }
 }

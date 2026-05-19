@@ -1,17 +1,11 @@
 <ul class="navbar-nav bg-gradient-danger sidebar sidebar-dark accordion" id="accordionSidebar">
 
-  <a class="sidebar-brand d-flex align-items-center justify-content-center" href="{{ route('home.index') }}">
-    <div class="sidebar-brand-icon">
-        <img 
-            src="{{ asset('assets/img/logo-kpu.png') }}" 
-            alt="Logo KPU"
-            style="width:38px;height:auto;"
-        >
-    </div>
-    <div class="sidebar-brand-text mx-3">
-        SIKENDIH
-    </div>
-</a>
+    <a class="sidebar-brand d-flex align-items-center justify-content-center" href="{{ route('home.index') }}">
+        <div class="sidebar-brand-icon">
+            <img src="{{ asset('assets/img/logo-kpu.png') }}" alt="Logo KPU" style="width:38px;height:auto;">
+        </div>
+        <div class="sidebar-brand-text mx-3">SIKENDIH</div>
+    </a>
 
     <hr class="sidebar-divider my-0">
 
@@ -23,48 +17,65 @@
     </li>
 
     <hr class="sidebar-divider">
+    <div class="sidebar-heading">PERUBAHAN</div>
 
-    {{-- PERUBAHAN --}}
     <li class="nav-item">
-        <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#Perubahan"
-            aria-expanded="true" aria-controls="Perubahan">
-            <i class="fas fa-fw fa-wrench"></i>
-            <span>PERUBAHAN</span>
+        <a class="nav-link py-2" href="{{ route('alldpa.index') }}">
+            <i class="fas fa-fw fa-caret-right"></i>
+            <span>ALLDPA</span>
         </a>
-        <div id="Perubahan" class="collapse">
-            <div class="bg-white py-2 collapse-inner rounded">
-                <a class="collapse-item" href="{{ route('alldpa.index') }}">ALLDPA</a>
-                <a class="collapse-item" href="{{ route('dpa.index') }}">DPA</a>
-                <a class="collapse-item" href="{{ route('ubh.index') }}">UBH</a>
-            </div>
-        </div>
     </li>
-    {{-- <li class="nav-item">
-        <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#xls"
-             aria-expanded="true" aria-controls="xls">
-            <i class="fas fa-fw fa-file-excel"></i>
-            <span>XLS</span>
-        </a>
-        <div id="xls" class="collapse">
-            <div class="bg-white py-2 collapse-inner rounded">
-                <a class="collapse-item" href="#">REKAP-TPS</a>
-                <a class="collapse-item" href="#">REKAP-DESA</a>
-                <a class="collapse-item" href="#">RIWAYAT</a>
-            </div>
-        </div>
-    </li> --}}
     <li class="nav-item">
-        <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#splitData">
-            <i class="fas fa-fw fa-columns"></i>
-            <span>SPLIT DATA</span>
+        <a class="nav-link py-2" href="{{ route('dpa.index') }}">
+            <i class="fas fa-fw fa-caret-right"></i>
+            <span>DPA</span>
         </a>
-        <div id="splitData" class="collapse">
-            <div class="bg-white py-2 collapse-inner rounded">
-                <a class="collapse-item" href="{{ route('gandanik.index') }}">GANDA NIK</a>
-                <a class="collapse-item" href="{{ route('gandankknm.index') }}">GANDA NKKNM</a>
-                <a class="collapse-item" href="{{ route('gandankktgl.index') }}">GANDA NKKTGL</a>
-            </div>
-        </div>
     </li>
+    <li class="nav-item">
+        <a class="nav-link py-2" href="{{ route('ubh.index') }}">
+            <i class="fas fa-fw fa-caret-right"></i>
+            <span>UBH</span>
+        </a>
+    </li>
+
+    <hr class="sidebar-divider">
+    <div class="sidebar-heading">PEMILIH BARU</div>
+
+    <li class="nav-item">
+        <a class="nav-link py-2" href="{{ route('pemilihbaru.index') }}">
+            <i class="fas fa-fw fa-user-plus"></i>
+            <span>DATA PEMILIH BARU</span>
+        </a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link py-2" href="{{ route('pemilihvalidasi.index') }}">
+            <i class="fas fa-fw fa-check-circle"></i>
+            <span>DATA VALIDASI</span>
+        </a>
+    </li>
+
+    <hr class="sidebar-divider">
+    <div class="sidebar-heading">SPLIT DATA</div>
+
+    <li class="nav-item">
+        <a class="nav-link py-2" href="{{ route('gandanik.index') }}">
+            <i class="fas fa-fw fa-id-card"></i>
+            <span>GANDA NIK</span>
+        </a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link py-2" href="{{ route('gandankknm.index') }}">
+            <i class="fas fa-fw fa-users"></i>
+            <span>GANDA NKKNM</span>
+        </a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link py-2" href="{{ route('gandankktgl.index') }}">
+            <i class="fas fa-fw fa-calendar-alt"></i>
+            <span>GANDA NKKTGL</span>
+        </a>
+    </li>
+
+    <hr class="sidebar-divider d-none d-md-block">
 
 </ul>
